@@ -30,7 +30,12 @@ jobs:
       - name: Czy jest KOD_TOKEN
         env:
           TOKEN: ${{ secrets.KOD_TOKEN }}
+          # tylko prawda/falsz - wartosci nie trafiaja do logu
+          JAKO_ZMIENNA: ${{ vars.KOD_TOKEN != '' }}
+          INNA_NAZWA: ${{ secrets.KODTOKEN != '' || secrets.TOKEN != '' || secrets.KOD != '' || secrets.TOKEN_KOD != '' || secrets.KOD_TOKENS != '' }}
+          RELEASE: ${{ secrets.RELEASE_TOKEN != '' }}
         run: |
+          echo "zmienna=$JAKO_ZMIENNA inna_nazwa=$INNA_NAZWA release_token=$RELEASE"
           [ -n "$TOKEN" ] || { echo "::error::Brak sekretu KOD_TOKEN (Settings - Secrets and variables - Actions)."; exit 1; }
       - uses: actions/checkout@v4
         with:

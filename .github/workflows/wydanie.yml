@@ -89,6 +89,9 @@ jobs:
           python -c "import deno, shutil; shutil.copy(deno.find_deno_bin(), 'deno.exe')"
           .\deno.exe --version
 
+      - name: TinyASR (mowa na tekst bez klucza)
+        run: python tinyasr/przygotuj.py
+
       - name: Aplikacja
         run: >
           pyinstaller --windowed --noconfirm --clean --name TranscribeBB
@@ -97,6 +100,8 @@ jobs:
           --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
           --add-data "templates;templates" --add-data "static;static"
           --add-binary "ffmpeg.exe;." --add-binary "ffprobe.exe;."
+          --add-binary "tinyasr/gotowe/program/tbb-mowa.exe;tinyasr/program"
+          --add-data "tinyasr/gotowe/modele;tinyasr/modele"
           --hidden-import app start.py
 
       - name: Autotest lokalnych modeli (w gotowym programie)
@@ -169,6 +174,9 @@ jobs:
           python -c "import deno, shutil; shutil.copy(deno.find_deno_bin(), 'deno')"
           chmod 755 deno && ./deno --version
 
+      - name: TinyASR (mowa na tekst bez klucza)
+        run: python tinyasr/przygotuj.py
+
       - name: Aplikacja
         run: >
           pyinstaller --windowed --noconfirm --clean --name TranscribeBB
@@ -177,6 +185,8 @@ jobs:
           --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
           --add-data "templates:templates" --add-data "static:static"
           --add-binary "ffmpeg:." --add-binary "ffprobe:."
+          --add-binary "tinyasr/gotowe/program/tbb-mowa:tinyasr/program"
+          --add-data "tinyasr/gotowe/modele:tinyasr/modele"
           --osx-bundle-identifier com.transcribebb.app
           --hidden-import app start.py
 
